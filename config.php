@@ -9,29 +9,30 @@ define('DB_PASS', 'wC7t4O3s4c3ytIpPYkIA');
 define('RECAPTCHA_SITE_KEY', '6LfHSWsrAAAAAM2CWcvUV2W4psnR2B7Ct8cP9rhE');
 define('RECAPTCHA_SECRET_KEY', '6LfHSWsrAAAAAFrZ9oXAepgD4FnTnfitEIBo-vzN');
 
-// Configuration SMTP pour PHPMailer
-define('SMTP_HOST', 'smtp.sfr.fr');
-define('SMTP_PORT', 465);
-define('SMTP_USER', 'patrick.piednoel@sfr.fr');
-define('SMTP_PASS', 'Partylite76700!');
-
-// Configuration SMTP dédiée à l'envoi des agendas. En production, les
-// identifiants sont chargés depuis config.local.php, qui n'est jamais versionné.
-$agendaSmtpConfig = [];
-$agendaSmtpConfigPath = __DIR__ . '/config.local.php';
-if (is_readable($agendaSmtpConfigPath)) {
-    $loadedAgendaSmtpConfig = require $agendaSmtpConfigPath;
-    if (is_array($loadedAgendaSmtpConfig)) {
-        $agendaSmtpConfig = $loadedAgendaSmtpConfig;
+// Configuration SMTP. En production, les identifiants sont chargés depuis
+// config.local.php, qui n'est jamais versionné. Les anciennes clés
+// AGENDA_SMTP_* restent acceptées afin que le compte dédié existant serve
+// aussi aux emails d'inscription et de réinitialisation de mot de passe.
+$smtpConfig = [];
+$smtpConfigPath = __DIR__ . '/config.local.php';
+if (is_readable($smtpConfigPath)) {
+    $loadedSmtpConfig = require $smtpConfigPath;
+    if (is_array($loadedSmtpConfig)) {
+        $smtpConfig = $loadedSmtpConfig;
     }
 }
 
-define('AGENDA_SMTP_HOST', $agendaSmtpConfig['AGENDA_SMTP_HOST'] ?? SMTP_HOST);
-define('AGENDA_SMTP_PORT', (int) ($agendaSmtpConfig['AGENDA_SMTP_PORT'] ?? SMTP_PORT));
-define('AGENDA_SMTP_USER', $agendaSmtpConfig['AGENDA_SMTP_USER'] ?? SMTP_USER);
-define('AGENDA_SMTP_PASS', $agendaSmtpConfig['AGENDA_SMTP_PASS'] ?? SMTP_PASS);
+define('SMTP_HOST', $smtpConfig['SMTP_HOST'] ?? $smtpConfig['AGENDA_SMTP_HOST'] ?? 'smtp.sfr.fr');
+define('SMTP_PORT', (int) ($smtpConfig['SMTP_PORT'] ?? $smtpConfig['AGENDA_SMTP_PORT'] ?? 465));
+define('SMTP_USER', $smtpConfig['SMTP_USER'] ?? $smtpConfig['AGENDA_SMTP_USER'] ?? 'patrick.piednoel@sfr.fr');
+define('SMTP_PASS', $smtpConfig['SMTP_PASS'] ?? $smtpConfig['AGENDA_SMTP_PASS'] ?? 'Partylite76700!');
 
-unset($agendaSmtpConfig, $agendaSmtpConfigPath, $loadedAgendaSmtpConfig);
+define('AGENDA_SMTP_HOST', $smtpConfig['AGENDA_SMTP_HOST'] ?? SMTP_HOST);
+define('AGENDA_SMTP_PORT', (int) ($smtpConfig['AGENDA_SMTP_PORT'] ?? SMTP_PORT));
+define('AGENDA_SMTP_USER', $smtpConfig['AGENDA_SMTP_USER'] ?? SMTP_USER);
+define('AGENDA_SMTP_PASS', $smtpConfig['AGENDA_SMTP_PASS'] ?? SMTP_PASS);
+
+unset($smtpConfig, $smtpConfigPath, $loadedSmtpConfig);
 
 // Liste des emails administrateurs recevant les validations d'inscriptions
 // Kader et Patrick
