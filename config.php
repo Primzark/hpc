@@ -37,7 +37,7 @@ unset($smtpConfig, $smtpConfigPath, $loadedSmtpConfig);
 // Liste des emails administrateurs recevant les validations d'inscriptions
 // Kader et Patrick
 define('ADMIN_EMAILS', [
-    'sourisopc@free.fr',
+    'sourisopc76@gmail.com',
     'patrick.piednoel@sfr.fr',
 ]);
 
