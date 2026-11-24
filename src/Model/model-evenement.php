@@ -42,6 +42,16 @@ class Evenement
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /** Checks whether a filename is used for a public event image. */
+    public static function isImageUsedByEvent($image)
+    {
+        $pdo = self::getPDO();
+        $stmt = $pdo->prepare("SELECT 1 FROM evenement WHERE eve_image = :image LIMIT 1");
+        $stmt->bindValue(':image', $image);
+        $stmt->execute();
+        return (bool) $stmt->fetchColumn();
+    }
+
     /**
      * Récupère tous les évènements à venir à partir d'une date (par défaut aujourd'hui).
      */

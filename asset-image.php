@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/src/Model/model-evenement.php';
 require_once __DIR__ . '/src/Model/model-trombinoscope.php';
 
 $requestedFile = isset($_GET['file']) ? (string) $_GET['file'] : '';
@@ -17,13 +18,35 @@ if (!$imageDirectory || !$imagePath || dirname($imagePath) !== $imageDirectory |
 
 try {
     $isMemberPhoto = Trombinoscope::isImageUsedByMember($requestedFile);
+    $isEventImage = Evenement::isImageUsedByEvent($requestedFile);
 } catch (Throwable $error) {
     http_response_code(503);
     header('Cache-Control: no-store');
     exit;
 }
 
-if ($isMemberPhoto) {
+$publicStaticImages = [
+    'Harfleur_poker_logo.png',
+    'Logo_Texapoker2021_COULEUR(1).png',
+    'Winamax.png',
+    'auto-ecole.jpeg',
+    'bandeau du club final.png',
+    'bandeau_du_club.png',
+    'cavalbrod.jpg',
+    'confo.png',
+    'dfds.png',
+    'golf_bevilliers.jpg',
+    'jetonnerie et complète PS.jpg',
+    'logo-pasino-havre.png',
+    'namur_casino.png',
+];
+
+$looksLikeLegacyMemberPhoto = preg_match('/^(cropped-|IMG_|trombi_)/i', $requestedFile) === 1;
+$requiresMembership = $isMemberPhoto
+    || $looksLikeLegacyMemberPhoto
+    || (!$isEventImage && !in_array($requestedFile, $publicStaticImages, true));
+
+if ($requiresMembership) {
     require_once __DIR__ . '/src/Controller/club_member_required.php';
     if (!currentActiveClubMember()) {
         http_response_code(403);
