@@ -1,18 +1,11 @@
 <?php
 session_start();
 require_once __DIR__ . '/../../config.php';
+require_once __DIR__ . '/club_member_required.php';
 require_once __DIR__ . '/../Model/model-evenement.php';
 
 header('Content-Type: application/json; charset=utf-8');
-
-$isAdmin = isset($_SESSION['user_id']) && isset($_SESSION['user_admin']) && $_SESSION['user_admin'] == 1;
-if (!$isAdmin) {
-    http_response_code(403);
-    echo json_encode([
-        'error' => 'Accès refusé.'
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
-}
+requireClubAdmin(true);
 
 $start = isset($_GET['start']) ? trim($_GET['start']) : '';
 $end = isset($_GET['end']) ? trim($_GET['end']) : '';

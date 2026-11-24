@@ -1,13 +1,11 @@
 <?php
 session_start();
 require_once __DIR__ . '/../../config.php';
+require_once __DIR__ . '/club_member_required.php';
 require_once __DIR__ . '/../Model/model-inscription.php';
 
-if (!isset($_SESSION['user_id'])) {
-    header('Location: /connexion');
-    exit;
-}
+$member = requireClubMember();
 
-$tournois = Inscription::getUpcomingEventsByUser($_SESSION['user_id']);
+$tournois = Inscription::getUpcomingEventsByUser($member['id_uti']);
 
 include_once __DIR__ . '/../View/view_vos_tournois.php';

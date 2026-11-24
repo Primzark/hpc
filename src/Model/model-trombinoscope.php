@@ -37,6 +37,16 @@ class Trombinoscope
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /** Checks whether a filename is used as a member profile photo. */
+    public static function isImageUsedByMember($image)
+    {
+        $pdo = self::getPDO();
+        $stmt = $pdo->prepare("SELECT 1 FROM trombinoscope WHERE tro_image = :image LIMIT 1");
+        $stmt->bindValue(':image', $image);
+        $stmt->execute();
+        return (bool) $stmt->fetchColumn();
+    }
+
     /**
      * Récupère une entrée du trombinoscope par son identifiant.
      */

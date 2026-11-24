@@ -41,8 +41,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $errors['email'] = "Votre inscription n'a pas encore été approuvée.";
                 $errors['password'] = "Votre inscription n'a pas encore été approuvée.";
             } else {
+                session_regenerate_id(true);
                 $_SESSION['user_id'] = $user['id_uti'];
-                $_SESSION['user_admin'] = $user['uti_admin'];
+                $_SESSION['user_admin'] = (int) $user['uti_admin'];
+                $_SESSION['user_member'] = 1;
                 header("Location: /");
                 exit;
             }

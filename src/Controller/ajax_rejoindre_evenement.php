@@ -1,21 +1,18 @@
 <?php
 session_start();
 require_once __DIR__ . '/../../config.php';
+require_once __DIR__ . '/club_member_required.php';
 require_once __DIR__ . '/../Model/model-inscription.php';
 
 header('Content-Type: application/json');
-
-if (!isset($_SESSION['user_id'])) {
-    echo json_encode(['status' => 'erreur', 'message' => 'Non autorisé']);
-    exit;
-}
+$member = requireClubMember(true);
 
 if (!isset($_POST['event']) || !is_numeric($_POST['event'])) {
     echo json_encode(['status' => 'erreur', 'message' => 'Événement invalide']);
     exit;
 }
 
-$id_utilisateur = $_SESSION['user_id'];
+$id_utilisateur = (int) $member['id_uti'];
 $id_evenement = (int) $_POST['event'];
 
 if (Inscription::dejaInscrit($id_evenement, $id_utilisateur)) {

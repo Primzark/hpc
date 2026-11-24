@@ -4,6 +4,10 @@ RewriteBase /
 # Le fichier de configuration local contient des identifiants de production.
 RewriteRule ^config\.local\.php$ - [F,L]
 
+# Route image requests through PHP so member profile photos cannot be served
+# directly by Apache without checking active club membership.
+RewriteRule ^asset/img/(.+)$ asset-image.php?file=$1 [L,QSA,B]
+
 # Si la ressource demandée n'existe pas en tant que fichier ou répertoire,
 # rediriger toutes les requêtes vers index.php afin que le routeur PHP puisse les gérer
 RewriteCond %{REQUEST_FILENAME} !-f

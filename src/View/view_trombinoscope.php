@@ -21,7 +21,7 @@
             <?php foreach ($members as $member): ?>
                 <div class="col-12 col-sm-6 col-md-4">
                     <div class="card custom-add border-0 rounded-3 shadow p-3 text-center">
-                        <img src="/asset/img/<?php echo htmlspecialchars($member['tro_image']); ?>" class="mx-auto mb-3"
+                        <img src="/asset-image.php?file=<?php echo rawurlencode((string) ($member['tro_image'] ?? '')); ?>" class="mx-auto mb-3"
                             alt="<?php echo htmlspecialchars($member['tro_pseudo']); ?>"
                             style="width:12.5rem; height:12.5rem; object-fit:cover; border-radius:50%;">
                         <p class="field-text mb-1"><?php echo htmlspecialchars($member['tro_pseudo']); ?></p>

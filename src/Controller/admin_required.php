@@ -1,15 +1,6 @@
 <?php
-
-if (!isset($_SESSION['user_id']) || !isset($_SESSION['user_admin']) || $_SESSION['user_admin'] != 1) {
-    header('Location: /');
-    exit;
-}
-?>
-
-
-
-
-
+require_once __DIR__ . '/club_member_required.php';
+requireClubAdmin();
 
 
 

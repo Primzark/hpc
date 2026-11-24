@@ -14,6 +14,7 @@ class ClassementGeneral
         $sql = "SELECT cg.id_gen, cg.id_uti, cg.points, cg.bounty, u.uti_nom
                 FROM classement_general cg
                 JOIN utilisateur u ON cg.id_uti = u.id_uti
+                WHERE u.uti_approved = 1
                 ORDER BY u.uti_nom ASC";
         $stmt = $pdo->query($sql);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -25,6 +26,7 @@ class ClassementGeneral
         $sql = "SELECT cg.id_gen, cg.id_uti, cg.points, cg.bounty, u.uti_nom
                 FROM classement_general cg
                 JOIN utilisateur u ON cg.id_uti = u.id_uti
+                WHERE u.uti_approved = 1
                 ORDER BY cg.points DESC, u.uti_nom ASC";
         $stmt = $pdo->query($sql);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -36,7 +38,7 @@ class ClassementGeneral
         $sql = "SELECT cg.id_gen, cg.id_uti, cg.points, cg.bounty, u.uti_nom
                 FROM classement_general cg
                 JOIN utilisateur u ON cg.id_uti = u.id_uti
-                WHERE u.uti_nom LIKE :search
+                WHERE u.uti_approved = 1 AND u.uti_nom LIKE :search
                 ORDER BY u.uti_nom ASC";
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':search', '%' . $search . '%');

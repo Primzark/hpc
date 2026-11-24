@@ -11,6 +11,14 @@
 
         <div class="collapse navbar-collapse" id="mainNavbar">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <?php
+                // The protected controllers re-check approval in the database.
+                // This session flag only controls whether the navigation link appears.
+                $isClubMember = isset($_SESSION['user_id']);
+                $isClubAdmin = $isClubMember
+                    && isset($_SESSION['user_admin'])
+                    && (int) $_SESSION['user_admin'] === 1;
+                ?>
 
                 <?php if (isset($_SESSION['user_id'])): ?>
                     <li class="nav-item">
@@ -32,13 +40,13 @@
                     <a class="nav-link text-white text-nowrap" href="/agenda">Agenda</a>
                 </li>
 
-                <?php if (isset($_SESSION['user_id'])): ?>
+                <?php if ($isClubMember): ?>
                     <li class="nav-item">
                         <a class="nav-link text-white text-nowrap" href="/vos-tournois">Vos prochains tournois</a>
                     </li>
                 <?php endif; ?>
 
-                <?php if (isset($_SESSION['user_id']) && isset($_SESSION['user_admin']) && $_SESSION['user_admin'] == 1): ?>
+                <?php if ($isClubAdmin): ?>
                     <!-- Admin dropdown visible uniquement pour l'admin -->
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle text-warning text-nowrap" href="#" id="adminDropdown"
@@ -64,31 +72,33 @@
                             des membres</a>
                     </li>
                 <?php else: ?>
-                    <!-- Classement visible uniquement si pas connecté -->
-                    <li class="nav-item">
-                        <a class="nav-link text-white text-nowrap" href="/classement">Classement</a>
-                    </li>
+                    <?php if (!$isClubMember): ?>
+                        <li class="nav-item">
+                            <a class="nav-link text-white text-nowrap" href="/evenements">Evènements</a>
+                        </li>
+                    <?php else: ?>
+                        <li class="nav-item">
+                            <a class="nav-link text-white text-nowrap" href="/classement">Classement</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white text-nowrap" href="/evenements">Evènements</a>
+                        </li>
 
-                    <!-- Evènements visible uniquement si pas connecté -->
-                    <li class="nav-item">
-                        <a class="nav-link text-white text-nowrap" href="/evenements">Evènements</a>
-                    </li>
-
-                    <!-- Membres inscrits avec trombinoscope en dropdown -->
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-white text-nowrap" href="#" id="membresDropdown"
-                            role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Membres inscrits
-                        </a>
-                        <ul class="dropdown-menu custom-bg border-0 m-0 p-0" aria-labelledby="membresDropdown">
-                            <li>
-                                <a class="dropdown-item text-white py-3 px-4" href="/utilisateurs">Liste des membres</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item text-white py-3 px-4" href="/trombinoscope">Trombinoscope</a>
-                            </li>
-                        </ul>
-                    </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white text-nowrap" href="#" id="membresDropdown"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Membres inscrits
+                            </a>
+                            <ul class="dropdown-menu custom-bg border-0 m-0 p-0" aria-labelledby="membresDropdown">
+                                <li>
+                                    <a class="dropdown-item text-white py-3 px-4" href="/utilisateurs">Liste des membres</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-white py-3 px-4" href="/trombinoscope">Trombinoscope</a>
+                                </li>
+                            </ul>
+                        </li>
+                    <?php endif; ?>
                 <?php endif; ?>
 
                 <li class="nav-item">
