@@ -1,1 +1,6 @@
 config.local.php
+
+# Photos des membres stockées sur le serveur.
+/asset/img/cropped-*
+/asset/img/IMG_*
+/asset/img/trombi_*

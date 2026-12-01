@@ -3,8 +3,8 @@ require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/src/Model/model-evenement.php';
 require_once __DIR__ . '/src/Model/model-trombinoscope.php';
 
-$requestedFile = isset($_GET['file']) ? (string) $_GET['file'] : '';
-if ($requestedFile === '' || basename($requestedFile) !== $requestedFile || strpos($requestedFile, "\0") !== false) {
+$requestedFile = $_GET['file'] ?? '';
+if (!is_string($requestedFile) || $requestedFile === '' || basename($requestedFile) !== $requestedFile || strpos($requestedFile, "\0") !== false) {
     http_response_code(404);
     exit;
 }

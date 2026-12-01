@@ -23,3 +23,8 @@ jobs:
           local-dir: ./ 
           exclude: |
             config.local.php
+            **/.git
+            **/.git/**
+            asset/img/cropped-*
+            asset/img/IMG_*
+            asset/img/trombi_*
