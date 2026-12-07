@@ -6,6 +6,6 @@ require_once __DIR__ . '/../Model/model-utilisateur.php';
 
 requireClubMember();
 
-$utilisateurs = Utilisateur::getApprovedMembers();
+$utilisateurs = Utilisateur::getAll();
 
 include_once __DIR__ . '/../View/view_utilisateurs.php';
