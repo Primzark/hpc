@@ -77,6 +77,14 @@ class Utilisateur
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public static function getApprovedMembers()
+    {
+        $pdo = self::getPDO();
+
+        $sql = "SELECT id_uti, uti_nom, uti_admin FROM utilisateur WHERE uti_approved = 1 ORDER BY uti_nom ASC";
+        return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     /**
      * Retourne la liste des emails de tous les membres approuvés (admins inclus) ayant un email.
      */

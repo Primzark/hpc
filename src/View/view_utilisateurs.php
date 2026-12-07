@@ -16,7 +16,7 @@
                 <?php foreach ($utilisateurs as $utilisateur): ?>
                     <li class="list-group-item form-section-bg text-light d-flex justify-content-between align-items-center">
                         <?php echo htmlspecialchars($utilisateur['uti_nom']); ?>
-                        <?php if (isset($_SESSION['user_id']) && isset($_SESSION['user_admin']) && $_SESSION['user_admin'] == 1): ?>
+                        <?php if (isset($_SESSION['user_id']) && isset($_SESSION['user_admin']) && $_SESSION['user_admin'] == 1 && (int) $utilisateur['uti_admin'] === 0): ?>
                             <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
                                 data-user-id="<?php echo $utilisateur['id_uti']; ?>">Supprimer</button>
                         <?php endif; ?>
